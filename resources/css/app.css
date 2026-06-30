@@ -1,0 +1,86 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'admin-lte/dist/css/adminlte.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* Custom styling for Clinic App */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f4f6f9;
+}
+
+.brand-link {
+    text-decoration: none;
+}
+
+/* Custom premium styling for sidebar */
+.app-sidebar {
+    background-color: #0f172a !important; /* Premium Dark Navy Slate */
+    color: #94a3b8 !important;
+}
+
+.sidebar-brand-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8125rem 0.5rem;
+    border-bottom: 1px solid #1e293b !important;
+    background-color: #0f172a !important;
+}
+
+.brand-text {
+    color: #f1f5f9 !important;
+}
+
+.sidebar-menu .nav-link {
+    color: #94a3b8 !important; /* Comfortable light gray, not pure white */
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.sidebar-menu .nav-link:hover {
+    color: #f8fafc !important; /* Hover state: almost white */
+    background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.sidebar-menu .nav-link.active {
+    background-color: #3b82f6 !important; /* Premium Blue for active state */
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.sidebar-menu .nav-link .nav-icon {
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-menu .nav-link:hover .nav-icon {
+    transform: scale(1.08);
+}
+
+.sidebar-menu .nav-header {
+    color: #475569 !important; /* Slate gray headers, subtle and clean */
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    padding-top: 1.25rem !important;
+    padding-bottom: 0.5rem !important;
+}
+
+.sidebar-menu .nav-treeview {
+    background-color: #0b0f19 !important; /* Darker tone for nested submenu items */
+    padding-left: 0.5rem;
+}
+
+/* Custom premium styling for stats card */
+.stats-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: none;
+    border-radius: 12px;
+}
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
