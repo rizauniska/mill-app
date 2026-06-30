@@ -1,9 +1,9 @@
 <aside class="app-sidebar bg-body-dark shadow" data-bs-theme="dark">
     <!-- Sidebar Brand -->
     <div class="sidebar-brand-wrapper">
-        <a href="/dashboard" class="brand-link d-flex align-items-center gap-2 ps-3">
-            <i class="bi bi-heart-pulse-fill text-danger fs-4"></i>
-            <span class="brand-text fw-bold text-white fs-5">SIKA Klinik</span>
+        <a href="/dashboard" class="brand-link d-flex align-items-center gap-2 ps-3 py-2">
+            <img src="{{ asset('images/logo_millennia.png') }}" alt="Logo Klinik Millennia" style="height: 32px; width: auto; object-fit: contain;">
+            <span class="brand-text fw-bold text-white fs-5">SIKA Millennia</span>
         </a>
     </div>
 
