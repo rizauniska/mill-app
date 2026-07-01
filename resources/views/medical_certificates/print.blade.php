@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $medicalCertificate->certificate_number }} - Surat Keterangan Berobat</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
@@ -95,15 +96,25 @@
     </div>
 
     <div class="paper" style="margin-top:56px;">
-        <div class="letterhead" style="position:relative; min-height:105px; padding-bottom:12px; border-bottom:4px double #000; margin-bottom:28px;">
+        <div class="letterhead"
+            style="position:relative; min-height:105px; padding-bottom:12px; border-bottom:4px double #000; margin-bottom:15px;">
             <div style="position:absolute; left:0; top:0; height:105px; display:flex; align-items:center;">
-                <img src="{{ asset('images/logo_millennia.png') }}" alt="Logo Klinik Millennia" style="height:100px; width:auto; object-fit:contain;">
+                <img src="{{ asset('images/logo_millennia.png') }}" alt="Logo Klinik Millennia"
+                    style="height:100px; width:auto; object-fit:contain;">
             </div>
             <div class="letterhead-text" style="text-align:center; padding: 0 110px;">
-                <h1 style="margin:0 0 4px; font-size:30px; font-weight:800; font-family:'Outfit',sans-serif; text-transform:none; color:#0f172a; letter-spacing:-0.5px; line-height:1.2;">Klinik Millennia</h1>
-                <p style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">Jl. Pramuka No. 34 Pengambangan Banjarmasin Timur 70237</p>
-                <p style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">Telp (0511) 3272844 – No. Whatsapp 0813-4722-3211</p>
-                <p style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">Email : klinikmillennia24@gmail.com</p>
+                <h1
+                    style="margin:0 0 4px; font-size:30px; font-weight:800; font-family:'Outfit',sans-serif; text-transform:none; color:#0f172a; letter-spacing:-0.5px; line-height:1.2;">
+                    Klinik Millennia</h1>
+                <p
+                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">
+                    Jl. Pramuka No. 34 Pengambangan Banjarmasin Timur 70237</p>
+                <p
+                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">
+                    Telp (0511) 3272844 – No. Whatsapp 0813-4722-3211</p>
+                <p
+                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">
+                    Email : klinikmillennia24@gmail.com</p>
             </div>
         </div>
 
@@ -119,22 +130,30 @@
             <tr>
                 <td style="width:130px;padding:4px 8px;vertical-align:top;">Nama</td>
                 <td style="width:15px;padding:4px 8px;vertical-align:top;">:</td>
-                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">{{ $medicalCertificate->patient_name }}</td>
+                <td
+                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
+                    {{ $medicalCertificate->patient_name }}</td>
             </tr>
             <tr>
                 <td style="padding:4px 8px;vertical-align:top;">Umur</td>
                 <td style="padding:4px 8px;vertical-align:top;">:</td>
-                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">{{ $medicalCertificate->patient_age ? $medicalCertificate->patient_age . ' tahun' : '-' }}</td>
+                <td
+                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
+                    {{ $medicalCertificate->patient_age ? $medicalCertificate->patient_age . ' tahun' : '-' }}</td>
             </tr>
             <tr>
                 <td style="padding:4px 8px;vertical-align:top;">Pekerjaan</td>
                 <td style="padding:4px 8px;vertical-align:top;">:</td>
-                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">{{ $medicalCertificate->occupation ?: '-' }}</td>
+                <td
+                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
+                    {{ $medicalCertificate->occupation ?: '-' }}</td>
             </tr>
             <tr>
                 <td style="padding:4px 8px;vertical-align:top;">Alamat</td>
                 <td style="padding:4px 8px;vertical-align:top;">:</td>
-                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">{{ $medicalCertificate->address ?: '-' }}</td>
+                <td
+                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
+                    {{ $medicalCertificate->address ?: '-' }}</td>
             </tr>
         </table>
 
