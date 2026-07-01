@@ -58,13 +58,20 @@
                         @php
                             $class = match ($prescription->status) {
                                 'pending'    => 'bg-secondary',
-                                'processing' => 'bg-warning text-dark',
-                                'ready'      => 'bg-info text-white',
+                                'ready'      => 'bg-warning text-dark',
+                                'processing' => 'bg-info text-white',
                                 'dispensed'  => 'bg-success',
                                 default      => 'bg-secondary',
                             };
+                            $label = match ($prescription->status) {
+                                'pending'    => 'Belum Diisi',
+                                'ready'      => 'Tunggu Pembayaran',
+                                'processing' => 'Siap Diserahkan',
+                                'dispensed'  => 'Sudah Diserahkan',
+                                default      => ucfirst($prescription->status),
+                            };
                         @endphp
-                        <span class="badge {{ $class }} rounded-pill px-2 py-1 fw-semibold">{{ ucfirst($prescription->status) }}</span>
+                        <span class="badge {{ $class }} rounded-pill px-2 py-1 fw-semibold">{{ $label }}</span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between px-0 bg-transparent">
                         <span class="text-muted">Obat Jadi</span>
@@ -76,19 +83,37 @@
                     </li>
                 </ul>
 
+                @if($prescription->status === 'pending')
+                    <div class="p-3 bg-secondary-subtle rounded-4 border border-secondary-subtle mt-3 small text-center">
+                        <h6 class="fw-bold text-secondary mb-1"><i class="bi bi-file-earmark-medical me-2"></i>Belum Diinput</h6>
+                        <p class="mb-0 text-muted">Menunggu Kasir/Apoteker untuk menginput obat dan menghitung total harga.</p>
+                    </div>
+                @endif
+
+                @if($prescription->status === 'ready')
+                    <div class="p-3 bg-warning-subtle rounded-4 border border-warning-subtle mt-3 small text-center">
+                        <h6 class="fw-bold text-warning mb-1"><i class="bi bi-hourglass-split me-2"></i>Menunggu Pembayaran</h6>
+                        <p class="mb-0 text-muted">Rincian obat telah diinput. Silakan lakukan pembayaran di Kasir terlebih dahulu sebelum obat disiapkan.</p>
+                    </div>
+                @endif
+
+                @if($prescription->status === 'processing')
+                    <div class="p-3 bg-info-subtle rounded-4 border border-info-subtle mt-3 small text-center mb-3">
+                        <h6 class="fw-bold text-info mb-1"><i class="bi bi-cash-coin me-2"></i>Sudah Dibayar (Lunas)</h6>
+                        <p class="mb-0 text-muted">Pembayaran telah dikonfirmasi. Apoteker dapat menyiapkan obat lalu menyerahkannya ke pasien.</p>
+                    </div>
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-success rounded-3 fw-semibold py-2" id="dispense-now-btn">
+                            <i class="bi bi-check-circle me-2"></i>Serahkan Obat (FIFO)
+                        </button>
+                    </div>
+                @endif
+
                 @if($prescription->status === 'dispensed')
                     <div class="p-3 bg-success-subtle rounded-4 border border-success-subtle mt-3 small">
                         <h6 class="fw-bold text-success mb-2"><i class="bi bi-check-circle-fill me-2"></i>Obat Telah Diserahkan</h6>
                         <p class="mb-1 text-secondary"><strong>Oleh:</strong> {{ $prescription->dispenser->name ?? 'Apoteker' }}</p>
                         <p class="mb-0 text-secondary"><strong>Waktu:</strong> {{ $prescription->dispensed_at->translatedFormat('d M Y H:i') }} WIB</p>
-                    </div>
-                @endif
-
-                @if($prescription->status === 'ready')
-                    <div class="d-grid mt-4">
-                        <button type="button" class="btn btn-success rounded-3 fw-semibold py-2" id="dispense-now-btn">
-                            <i class="bi bi-check-circle me-2"></i>Serahkan Obat (FIFO)
-                        </button>
                     </div>
                 @endif
 

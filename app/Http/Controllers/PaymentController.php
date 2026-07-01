@@ -144,7 +144,7 @@ class PaymentController extends Controller
                 'paid_amount'    => $validated['paid_amount'],
                 'change_amount'  => $changeAmount,
                 'payment_date'   => now(),
-                'notes'          => $validated['notes'],
+                'notes'          => $validated['notes'] ?? null,
             ]);
 
             // 2. Buat PaymentItems & Update Status Pasien/Kunjungan
@@ -187,12 +187,13 @@ class PaymentController extends Controller
         $filterDate = $request->get('date', today()->toDateString());
 
         // Tampilkan resep yang:
-        // - 'ready'     = sudah siap diambil (obat sudah disiapkan), belum diserahkan
-        // - 'dispensed' = sudah diserahkan ke pasien, butuh/sudah bayar
-        // Catatan: Alur baku = pending → ready (fill) → dispensed (serahkan obat) → bayar
+        // - 'ready'      = resep diisi, hitung total, belum dibayar
+        // - 'processing' = sudah dibayar, sedang disiapkan oleh apoteker
+        // - 'dispensed'  = sudah diserahkan ke pasien
+        // Catatan: Alur baru = pending → ready (isi resep) → processing (bayar) → dispensed (serah obat)
         $prescriptions = Prescription::with(['patient', 'visit.queue'])
             ->whereDate('created_at', $filterDate)
-            ->whereIn('status', ['ready', 'dispensed'])
+            ->whereIn('status', ['ready', 'processing', 'dispensed'])
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -221,10 +222,10 @@ class PaymentController extends Controller
             return redirect()->route('payments.pharmacy')->with('error', 'Resep ini sudah dibayar.');
         }
 
-        // Wajib: resep harus sudah diserahkan (dispensed) sebelum bisa dibayar
-        if ($prescription->status !== 'dispensed') {
-            return redirect()->route('prescriptions.show', $prescription)
-                ->with('error', 'Obat harus diserahkan ke pasien terlebih dahulu sebelum proses pembayaran.');
+        // Wajib: resep harus sudah diisi dan dihitung totalnya (ready) sebelum bisa dibayar
+        if ($prescription->status !== 'ready') {
+            return redirect()->route('payments.pharmacy')
+                ->with('error', 'Resep ini belum siap untuk diproses pembayarannya.');
         }
 
         $items = [];
@@ -277,9 +278,9 @@ class PaymentController extends Controller
             'notes'          => 'nullable|string',
         ]);
 
-        // Wajib: resep harus sudah diserahkan
-        if ($prescription->status !== 'dispensed') {
-            return redirect()->back()->with('error', 'Obat harus diserahkan ke pasien terlebih dahulu.');
+        // Wajib: resep harus dalam status siap bayar (ready)
+        if ($prescription->status !== 'ready') {
+            return redirect()->back()->with('error', 'Resep ini belum siap untuk diproses pembayarannya.');
         }
 
         // Cek duplikasi
@@ -327,7 +328,7 @@ class PaymentController extends Controller
                 'paid_amount'    => $validated['paid_amount'],
                 'change_amount'  => $changeAmount,
                 'payment_date'   => now(),
-                'notes'          => $validated['notes'],
+                'notes'          => $validated['notes'] ?? null,
             ]);
 
             // 2a. PaymentItems — Obat Jadi (regular)
@@ -363,6 +364,9 @@ class PaymentController extends Controller
                     'subtotal'    => $totalHarga,
                 ]);
             }
+
+            // 3. Update status resep ke 'processing' (lunas, siap disiapkan/diserahkan)
+            $prescription->update(['status' => 'processing']);
 
             $paymentId = $payment->id;
         });

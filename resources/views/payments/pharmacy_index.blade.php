@@ -33,11 +33,11 @@
         <strong>Alur Kasir Apotek:</strong><br>
         <span class="text-muted">
             Dokter buat resep
-            &rarr; Apoteker <strong>isi &amp; siapkan obat</strong> <span class="badge bg-info text-dark">Siap Diserahkan</span>
-            &rarr; Apoteker <strong>serahkan ke pasien</strong> <span class="badge bg-success">Sudah Diserahkan</span>
-            &rarr; Kasir <strong>proses pembayaran</strong>
+            &rarr; Apoteker/Kasir <strong>isi obat &amp; hitung total</strong> <span class="badge bg-warning text-dark">Tunggu Pembayaran</span>
+            &rarr; Kasir <strong>proses pembayaran &amp; pasien bayar</strong> <span class="badge bg-info text-dark">Sudah Bayar / Disiapkan</span>
+            &rarr; Apoteker <strong>siapkan &amp; serahkan obat</strong> <span class="badge bg-success">Sudah Diserahkan</span>
         </span><br>
-        <span class="text-danger fw-semibold"><i class="bi bi-exclamation-triangle me-1"></i>Obat harus diserahkan terlebih dahulu sebelum bisa diproses pembayarannya.</span>
+        <span class="text-info fw-semibold"><i class="bi bi-exclamation-triangle me-1"></i>Pembayaran obat diproses terlebih dahulu sebelum obat disiapkan dan diserahkan ke pasien.</span>
     </div>
 </div>
 
@@ -84,8 +84,12 @@
                             {{-- Status resep --}}
                             <td>
                                 @if($p->status === 'ready')
-                                    <span class="badge bg-info text-dark">
-                                        <i class="bi bi-hourglass-split me-1"></i>Siap Diserahkan
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-hourglass-split me-1"></i>Tunggu Pembayaran
+                                    </span>
+                                @elseif($p->status === 'processing')
+                                    <span class="badge bg-info text-white">
+                                        <i class="bi bi-gear-fill me-1"></i>Obat Disiapkan
                                     </span>
                                 @elseif($p->status === 'dispensed')
                                     <span class="badge bg-success">
@@ -99,10 +103,8 @@
                             <td>
                                 @if($isPaid)
                                     <span class="badge bg-success"><i class="bi bi-cash-coin me-1"></i>Lunas</span>
-                                @elseif($isDispensed)
-                                    <span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>Belum Dibayar</span>
                                 @else
-                                    <span class="badge bg-light text-muted border">Tunggu Serah Obat</span>
+                                    <span class="badge bg-danger"><i class="bi bi-clock me-1"></i>Belum Dibayar</span>
                                 @endif
                             </td>
                             {{-- Aksi --}}
@@ -114,21 +116,16 @@
                                     </a>
                                     <a href="{{ route('prescriptions.show', $p->id) }}"
                                        class="btn btn-sm btn-outline-primary rounded-3">
-                                        <i class="bi bi-eye"></i>
+                                        <i class="bi bi-eye"></i> Detail
                                     </a>
-                                @elseif($isDispensed)
+                                @else
                                     <a href="{{ route('payments.pharmacy.pay', $p->id) }}"
                                        class="btn btn-sm btn-primary rounded-3 me-1">
                                         <i class="bi bi-cash me-1"></i>Proses Bayar
                                     </a>
                                     <a href="{{ route('prescriptions.show', $p->id) }}"
                                        class="btn btn-sm btn-outline-secondary rounded-3">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
-                                @else
-                                    <a href="{{ route('prescriptions.show', $p->id) }}"
-                                       class="btn btn-sm btn-outline-warning rounded-3">
-                                        <i class="bi bi-box-arrow-up me-1"></i>Serahkan Obat Dulu
+                                        <i class="bi bi-eye"></i> Detail
                                     </a>
                                 @endif
                             </td>

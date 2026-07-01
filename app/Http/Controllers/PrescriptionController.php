@@ -35,12 +35,19 @@ class PrescriptionController extends Controller
                 ->editColumn('status', function ($p) {
                     $class = match ($p->status) {
                         'pending'    => 'bg-secondary',
-                        'processing' => 'bg-warning text-dark',
-                        'ready'      => 'bg-info text-white',
+                        'ready'      => 'bg-warning text-dark',
+                        'processing' => 'bg-info text-white',
                         'dispensed'  => 'bg-success',
                         default      => 'bg-secondary',
                     };
-                    return '<span class="badge ' . $class . '">' . ucfirst($p->status) . '</span>';
+                    $label = match ($p->status) {
+                        'pending'    => 'Belum Diisi',
+                        'ready'      => 'Tunggu Pembayaran',
+                        'processing' => 'Sudah Bayar / Disiapkan',
+                        'dispensed'  => 'Sudah Diserahkan',
+                        default      => ucfirst($p->status),
+                    };
+                    return '<span class="badge ' . $class . '">' . $label . '</span>';
                 })
                 ->addColumn('queue_num', function ($p) {
                     return $p->visit && $p->visit->queue
@@ -55,7 +62,7 @@ class PrescriptionController extends Controller
                         $buttons .= '<a href="' . route('prescriptions.show', $p->id) . '" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-eye"></i> Detail</a>';
                     }
 
-                    if ($p->status === 'ready') {
+                    if ($p->status === 'processing') {
                         $buttons .= '<button class="btn btn-sm btn-success dispense-btn" data-id="' . $p->id . '"><i class="bi bi-check-circle"></i> Serahkan Obat</button>';
                     }
                     return $buttons ?: '<span class="text-muted">—</span>';
@@ -277,10 +284,10 @@ class PrescriptionController extends Controller
      */
     public function dispense(Prescription $prescription)
     {
-        if ($prescription->status !== 'ready') {
+        if ($prescription->status !== 'processing') {
             return response()->json([
                 'success' => false,
-                'message' => 'Resep ini tidak dalam status ready.'
+                'message' => 'Resep ini tidak dalam status diproses (belum dibayar).'
             ], 422);
         }
 

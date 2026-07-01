@@ -68,6 +68,7 @@ class PrescriptionTest extends TestCase
 
     public function test_can_fill_and_dispense_racikan_prescription(): void
     {
+
         $admin = User::where('username', 'admin')->first();
         $apotekUser = User::where('username', 'apotek')->first();
         $this->assertNotNull($admin);
@@ -197,6 +198,16 @@ class PrescriptionTest extends TestCase
 
         $components = $items->where('item_type', 'racikan_item');
         $this->assertEquals(2, $components->count());
+
+        // Process payment
+        $payResponse = $this->actingAs($apotekUser)->post(route('payments.pharmacy.pay.store', $prescription->id), [
+            'payment_method' => 'cash',
+            'paid_amount' => 20000,
+        ]);
+        $payResponse->assertRedirect();
+
+        $prescription->refresh();
+        $this->assertEquals('processing', $prescription->status);
 
         // Dispense medicine
         $response = $this->actingAs($apotekUser)->postJson(route('prescriptions.dispense', $prescription->id));
