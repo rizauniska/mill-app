@@ -1,4 +1,4 @@
-margin-bottom@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Surat Keterangan Berobat')
 @section('header', 'Surat Keterangan Berobat')
