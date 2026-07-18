@@ -9,6 +9,37 @@
     </a>
 @endsection
 
+@push('css')
+<style>
+    /* =====================================================
+       CREATE - SURAT KETERANGAN BEROBAT
+       ===================================================== */
+
+    /* ---------- Paper Preview (Tampilan A4 di layar) ---------- */
+    .paper-preview-wrapper {
+        overflow-x: auto;
+    }
+
+    #paperPreview {
+        width: 794px;
+        min-height: 1123px;
+        background: #fff;
+        border: 1px solid #d1d5db;
+        box-shadow: 0 10px 32px rgba(15, 23, 42, .18);
+        padding: 50px 80px;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        line-height: 1.42;
+        color: #000;
+        margin: 0 auto;
+        box-sizing: border-box;
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+</style>
+@endpush
+
 @section('content')
     <div class="row g-4">
         {{-- FORM PANEL --}}
@@ -129,9 +160,8 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto;">
-                <div id="paperPreview"
-                    style="width:794px;min-height:1123px;background:#fff;border:1px solid #d1d5db;box-shadow:0 10px 32px rgba(15,23,42,.18);padding:50px 80px;font-family:'Times New Roman',Times,serif;font-size:14px;line-height:1.42;color:#000;margin:0 auto;box-sizing:border-box;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">
+            <div class="paper-preview-wrapper">
+                <div id="paperPreview">
                     @include('medical_certificates._letter_body', [
                         'preview' => true,
                         'clinicName' => $clinicName,
@@ -170,7 +200,7 @@
             document.getElementById('prev_tanggal').textContent =
                 'Banjarmasin, ' + formatTglIndonesia(tgl);
             document.getElementById('prev_ttd').textContent = document.getElementById('signed_by').value ||
-                '(…………………………..)';
+                '(…………………………..)';;
         }
 
         function printPreview() {

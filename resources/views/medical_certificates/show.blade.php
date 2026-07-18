@@ -19,6 +19,37 @@
     </div>
 @endsection
 
+@push('css')
+<style>
+    /* =====================================================
+       SHOW - SURAT KETERANGAN BEROBAT
+       ===================================================== */
+
+    /* ---------- Paper Preview (Tampilan A4 di layar) ---------- */
+    .paper-preview-wrapper {
+        overflow-x: auto;
+    }
+
+    #paperPreview {
+        width: 794px;
+        min-height: 1123px;
+        background: #fff;
+        border: 1px solid #d1d5db;
+        box-shadow: 0 10px 32px rgba(15, 23, 42, .18);
+        padding: 50px 62px;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        line-height: 1.42;
+        color: #000;
+        margin: 0 auto 30px;
+        box-sizing: border-box;
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+</style>
+@endpush
+
 @section('content')
     <div class="row justify-content-center">
         <div class="col-12 col-xxl-10">
@@ -33,9 +64,8 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto;">
-                <div
-                    style="width:794px;min-height:1123px;background:#fff;border:1px solid #d1d5db;box-shadow:0 10px 32px rgba(15,23,42,.18);padding:50px 62px;font-family:'Times New Roman',Times,serif;font-size:14px;line-height:1.42;color:#000;margin:0 auto 30px;box-sizing:border-box;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">
+            <div class="paper-preview-wrapper">
+                <div id="paperPreview">
                     @include('medical_certificates._letter_body', [
                         'medicalCertificate' => $medicalCertificate,
                         'clinicName' => $clinicName,
