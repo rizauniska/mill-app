@@ -107,13 +107,13 @@
                     style="margin:0 0 4px; font-size:30px; font-weight:800; font-family:'Outfit',sans-serif; text-transform:none; color:#0f172a; letter-spacing:-0.5px; line-height:1.2;">
                     Klinik Millennia</h1>
                 <p
-                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">
+                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#000;">
                     Jl. Pramuka No. 34 Pengambangan Banjarmasin Timur 70237</p>
                 <p
-                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">
+                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#000;">
                     Telp (0511) 3272844 – No. Whatsapp 0813-4722-3211</p>
                 <p
-                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#475569;">
+                    style="margin:2px 0; font-size:13px; font-family:'Outfit',sans-serif; font-weight:400; color:#000;">
                     Email : klinikmillennia24@gmail.com</p>
             </div>
         </div>
