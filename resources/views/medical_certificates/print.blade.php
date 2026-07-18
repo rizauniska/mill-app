@@ -124,45 +124,37 @@
             <p style="margin:8px 0 0;font-size:14px;">Nomor: {{ $medicalCertificate->certificate_number }}</p>
         </div>
 
-        <p style="margin:0 0 12px;">Menerangkan bahwa :</p>
+        <p style="margin:0 0 12px;font-size:16px;">Menerangkan bahwa :</p>
 
-        <table style="margin:0 0 22px 32px;border-collapse:collapse;width:calc(100% - 32px);table-layout:fixed;">
+        <table style="margin:0 0 22px 32px;border-collapse:collapse;width:calc(100% - 32px);table-layout:fixed;font-size:16px;">
             <tr>
                 <td style="width:130px;padding:4px 8px;vertical-align:top;">Nama</td>
                 <td style="width:15px;padding:4px 8px;vertical-align:top;">:</td>
-                <td
-                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
-                    {{ $medicalCertificate->patient_name }}</td>
+                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">{{ $medicalCertificate->patient_name }}</td>
             </tr>
             <tr>
                 <td style="padding:4px 8px;vertical-align:top;">Umur</td>
                 <td style="padding:4px 8px;vertical-align:top;">:</td>
-                <td
-                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
-                    {{ $medicalCertificate->patient_age ? $medicalCertificate->patient_age . ' tahun' : '-' }}</td>
+                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">{{ $medicalCertificate->patient_age ? $medicalCertificate->patient_age . ' tahun' : '-' }}</td>
             </tr>
             <tr>
                 <td style="padding:4px 8px;vertical-align:top;">Pekerjaan</td>
                 <td style="padding:4px 8px;vertical-align:top;">:</td>
-                <td
-                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
-                    {{ $medicalCertificate->occupation ?: '-' }}</td>
+                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">{{ $medicalCertificate->occupation ?: '-' }}</td>
             </tr>
             <tr>
                 <td style="padding:4px 8px;vertical-align:top;">Alamat</td>
                 <td style="padding:4px 8px;vertical-align:top;">:</td>
-                <td
-                    style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
-                    {{ $medicalCertificate->address ?: '-' }}</td>
+                <td style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">{{ $medicalCertificate->address ?: '-' }}</td>
             </tr>
         </table>
 
-        <p style="text-align:justify;margin:0 0 18px;white-space:pre-wrap;">{{ $medicalCertificate->description }}</p>
+        <p style="text-align:justify;margin:0 0 18px;font-size:16px;white-space:pre-wrap;">{{ $medicalCertificate->description }}</p>
 
-        <p style="text-align:justify;margin:0 0 18px;">Demikian surat keterangan ini dibuat agar dapat dipergunakan
+        <p style="text-align:justify;margin:0 0 18px;font-size:16px;">Demikian surat keterangan ini dibuat agar dapat dipergunakan
             sebagaimana mestinya. Atas perhatian dan kerjasamanya kami ucapkan terimakasih.</p>
 
-        <div style="width:280px;margin-left:auto;margin-top:36px;text-align:center;">
+        <div style="width:280px;margin-left:auto;margin-top:36px;text-align:center;font-size:16px;">
             <p style="margin:0 0 10px;">Banjarmasin, {{ $medicalCertificate->certificate_date_formatted }}</p>
             <p style="margin:0 0 10px;">Hormat Kami,</p>
             <div style="height:76px;"></div>

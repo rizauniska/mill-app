@@ -31,10 +31,10 @@
     </p>
 </div>
 
-<p style="margin:0 0 12px;">Menerangkan bahwa :</p>
+<p style="margin:0 0 12px;font-size:16px;">Menerangkan bahwa :</p>
 
 <table class="identity-table"
-    style="margin:0 0 22px 32px;border-collapse:collapse;width:calc(100% - 32px);table-layout:fixed;">
+    style="margin:0 0 22px 32px;border-collapse:collapse;width:calc(100% - 32px);table-layout:fixed;font-size:16px;">
     <tr>
         <td style="width:130px;padding:4px 8px;vertical-align:top;">Nama</td>
         <td style="width:15px;padding:4px 8px;vertical-align:top;">:</td>
@@ -58,29 +58,14 @@
 </table>
 
 <p id="prev_keterangan"
-    style="text-align:justify;margin:0 0 18px;white-space:pre-wrap;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">
-    @isset($medicalCertificate)
-        {{ $medicalCertificate->description }}@else-
-    @endisset
-</p>
+    style="text-align:justify;margin:0 0 18px;font-size:16px;white-space:pre-wrap;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">@isset($medicalCertificate){{ $medicalCertificate->description }}@else-@endisset</p>
 
-<p style="text-align:justify;margin:0 0 18px;">Demikian surat keterangan ini dibuat agar dapat dipergunakan sebagaimana
-    mestinya. Atas perhatian dan kerjasamanya kami ucapkan terimakasih.</p>
+<p style="text-align:justify;margin:0 0 18px;font-size:16px;">Demikian surat keterangan ini dibuat agar dapat dipergunakan sebagaimana mestinya. Atas perhatian dan kerjasamanya kami ucapkan terimakasih.</p>
 
-<div class="signature" style="width:280px;margin-left:auto;margin-top:36px;text-align:center;">
-    <p id="prev_tanggal" style="margin:0 0 10px;">
-        @isset($medicalCertificate)
-            Banjarmasin, {{ $medicalCertificate->certificate_date_formatted }}
-        @else
-            Banjarmasin, -
-        @endisset
-    </p>
+<div class="signature" style="width:280px;margin-left:auto;margin-top:36px;text-align:center;font-size:16px;">
+    <p id="prev_tanggal" style="margin:0 0 10px;">@isset($medicalCertificate)Banjarmasin, {{ $medicalCertificate->certificate_date_formatted }}@else Banjarmasin, -@endisset</p>
     <p style="margin:0 0 10px;">Hormat Kami,</p>
     <div style="height:76px;"></div>
-    <p id="prev_ttd" style="margin:0;">
-        @isset($medicalCertificate)
-            {{ $medicalCertificate->signed_by ?: '(…………………………..)' }}
-        @else(…………………………..)
-        @endisset
-    </p>
+    <p id="prev_ttd" style="margin:0;">@isset($medicalCertificate){{ $medicalCertificate->signed_by ?: '(…………………………..)' }}@else(…………………………..)
+    @endisset</p>
 </div>
