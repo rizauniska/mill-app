@@ -38,42 +38,22 @@
     <tr>
         <td style="width:130px;padding:4px 8px;vertical-align:top;">Nama</td>
         <td style="width:15px;padding:4px 8px;vertical-align:top;">:</td>
-        <td id="prev_nama"
-            style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">
-            @isset($medicalCertificate)
-                {{ $medicalCertificate->patient_name }}@else-
-            @endisset
-        </td>
+        <td id="prev_nama" style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">@isset($medicalCertificate){{ $medicalCertificate->patient_name }}@else-@endisset</td>
     </tr>
     <tr>
         <td style="padding:4px 8px;vertical-align:top;">Umur</td>
         <td style="padding:4px 8px;vertical-align:top;">:</td>
-        <td id="prev_umur"
-            style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">
-            @isset($medicalCertificate)
-                {{ $medicalCertificate->patient_age ? $medicalCertificate->patient_age . ' tahun' : '-' }}@else-
-            @endisset
-        </td>
+        <td id="prev_umur" style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">@isset($medicalCertificate){{ $medicalCertificate->patient_age ? $medicalCertificate->patient_age . ' tahun' : '-' }}@else-@endisset</td>
     </tr>
     <tr>
         <td style="padding:4px 8px;vertical-align:top;">Pekerjaan</td>
         <td style="padding:4px 8px;vertical-align:top;">:</td>
-        <td id="prev_pekerjaan"
-            style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">
-            @isset($medicalCertificate)
-                {{ $medicalCertificate->occupation ?: '-' }}@else-
-            @endisset
-        </td>
+        <td id="prev_pekerjaan" style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">@isset($medicalCertificate){{ $medicalCertificate->occupation ?: '-' }}@else-@endisset</td>
     </tr>
     <tr>
         <td style="padding:4px 8px;vertical-align:top;">Alamat</td>
         <td style="padding:4px 8px;vertical-align:top;">:</td>
-        <td id="prev_alamat"
-            style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;white-space:pre-wrap;">
-            @isset($medicalCertificate)
-                {{ $medicalCertificate->address ?: '-' }}@else-
-            @endisset
-        </td>
+        <td id="prev_alamat" style="padding:4px 8px;vertical-align:top;word-wrap:break-word;word-break:break-word;overflow-wrap:break-word;">@isset($medicalCertificate){{ $medicalCertificate->address ?: '-' }}@else-@endisset</td>
     </tr>
 </table>
 
